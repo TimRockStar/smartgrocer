@@ -1076,23 +1076,8 @@ html.sg-ios #ob-trial-card{display:none !important;}
         <div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:6px;" data-i18n="wallet_scanner_title">Scanner de cartes fidélité</div>
         <div style="font-size:12px;color:rgba(255,255,255,0.75);margin-bottom:10px;line-height:1.5;" data-i18n="wallet_scanner_desc">Scanne le vrai code-barres de ta carte pour l'ajouter!</div>
       </div>
-      <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px;" data-i18n="wallet_add_manual">Ajouter une carte manuellement</div>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:1rem;">
-        <div class="store-chip" onclick="quickAddCard('PC Optimum','💙','linear-gradient(135deg,#003087,#0057B8)','rgba(0,48,135,0.35)')"><span class="store-chip-icon">💙</span><div class="store-chip-name">PC Optimum</div></div>
-        <div class="store-chip" onclick="quickAddCard('Air Miles','✈️','linear-gradient(135deg,#C62828,#1565C0)','rgba(198,40,40,0.35)')"><span class="store-chip-icon">✈️</span><div class="store-chip-name">Air Miles</div></div>
-        <div class="store-chip" onclick="quickAddCard('Scène+','🏪','linear-gradient(135deg,#E53935,#B71C1C)','rgba(229,57,53,0.35)')"><span class="store-chip-icon">🏪</span><div class="store-chip-name">Scène+</div></div>
-        <div class="store-chip" onclick="quickAddCard('Programme Moi','🛒','linear-gradient(135deg,#1565C0,#0D47A1)','rgba(21,101,192,0.35)')"><span class="store-chip-icon">🛒</span><div class="store-chip-name">Programme Moi</div></div>
-        <div class="store-chip" onclick="quickAddCard('FamiliPlus','💊','linear-gradient(135deg,#C62828,#880E4F)','rgba(198,40,40,0.35)')"><span class="store-chip-icon">💊</span><div class="store-chip-name">FamiliPlus</div></div>
-        <div class="store-chip" onclick="quickAddCard('CAA','🚗','linear-gradient(135deg,#1B5E20,#2E7D32)','rgba(27,94,32,0.35)')"><span class="store-chip-icon">🚗</span><div class="store-chip-name">CAA</div></div>
-        <div class="store-chip" onclick="quickAddCard('Petro-Points','⛽','linear-gradient(135deg,#E65100,#F57F17)','rgba(230,81,0,0.35)')"><span class="store-chip-icon">⛽</span><div class="store-chip-name">Petro-Points</div></div>
-        <div class="store-chip" onclick="quickAddCard('Jean Coutu','💊','linear-gradient(135deg,#2E7D32,#1B5E20)','rgba(46,125,50,0.35)')"><span class="store-chip-icon">💊</span><div class="store-chip-name">Jean Coutu</div></div>
-        <div class="store-chip" onclick="quickAddCard('Pharmaprix','💙','linear-gradient(135deg,#1565C0,#283593)','rgba(21,101,192,0.35)')"><span class="store-chip-icon">💙</span><div class="store-chip-name">Pharmaprix</div></div>
-        <div class="store-chip" onclick="quickAddCard('Costco','🏭','linear-gradient(135deg,#C62828,#1565C0)','rgba(0,0,0,0.3)')"><span class="store-chip-icon">🏭</span><div class="store-chip-name">Costco</div></div>
-        <div class="store-chip" onclick="quickAddCard('Tim Hortons','☕','linear-gradient(135deg,#C62828,#B71C1C)','rgba(198,40,40,0.35)')"><span class="store-chip-icon">☕</span><div class="store-chip-name">Tim Hortons</div></div>
-        <div class="store-chip" onclick="quickAddCard('RONA','🔨','linear-gradient(135deg,#E65100,#BF360C)','rgba(230,81,0,0.35)')"><span class="store-chip-icon">🔨</span><div class="store-chip-name">RONA</div></div>
-      </div>
-      <button class="btn bo bf" onclick="quickAddCustomCard()" data-i18n="wallet_other_card">+ Autre carte</button>
-      <button class="btn bo bf" onclick="document.getElementById('card-photo-input').click()" style="margin-top:8px;">📷 <span data-i18n="wallet_take_photo">Prendre une photo de la carte</span></button>
+      <button class="btn bo bf" onclick="document.getElementById('card-photo-input').click()">📷 <span data-i18n="wallet_take_photo">Prendre une photo de la carte</span></button>
+      <button id="w-manual-link" class="btn bf" onclick="enterCardNumberManually()" style="display:none;background:none;color:var(--p);font-size:12px;text-decoration:underline;margin-top:6px;" data-i18n="wallet_enter_manual">Entrer le numéro à la main</button>
       <input type="file" id="card-photo-input" accept="image/*" capture="environment" style="display:none;" onchange="analyzeCardPhoto(this)"/>
     </div>
     <div id="w-scan-active" style="display:none;">
@@ -2028,7 +2013,7 @@ var translations = {
     wallet_scanner_title: 'Scanner de cartes fidélité',
     wallet_scanner_desc: 'Scanne le vrai code-barres de ta carte pour l\'ajouter!',
     wallet_soon: '🚀 Bientôt disponible sur iOS et Android',
-    wallet_add_manual: 'Ajouter une carte manuellement', wallet_other_card: '+ Autre carte',
+    wallet_enter_manual: 'Entrer le numéro à la main', wallet_photo_none: '⚠️ Aucun code-barres trouvé sur cette photo — essaie d\'entrer le numéro à la main', wallet_photo_err: '⚠️ Erreur d\'analyse — essaie d\'entrer le numéro à la main', wallet_manual_prompt: 'Numéro de la carte (lis-le sous le code-barres) :',
     wallet_take_photo: 'Prendre une photo de la carte',
     // Alertes
     alertes_configured: 'Alertes configurées', alertes_add: 'Ajouter une alerte', alertes_create_btn: "Créer l'alerte",
@@ -2172,7 +2157,7 @@ var translations = {
     wallet_scanner_title: 'Loyalty card scanner',
     wallet_scanner_desc: 'Scan your card\'s real barcode to add it!',
     wallet_soon: '🚀 Coming soon on iOS and Android',
-    wallet_add_manual: 'Add a card manually', wallet_other_card: '+ Other card',
+    wallet_enter_manual: 'Enter the number by hand', wallet_photo_none: '⚠️ No barcode found in this photo — try entering the number by hand', wallet_photo_err: '⚠️ Analysis error — try entering the number by hand', wallet_manual_prompt: 'Card number (read it under the barcode):',
     wallet_take_photo: 'Take a photo of the card',
     // Alerts
     alertes_configured: 'Configured alerts', alertes_add: 'Add an alert', alertes_create_btn: 'Create alert',
@@ -5570,34 +5555,18 @@ function loadData() {
   } catch(e) { return false; }
 }
 
-function quickAddCard(name, icon, gradient, shadow, number) {
-  const existingIdx = walletCards.findIndex(function(c){ return c.name===name; });
-  if(existingIdx >= 0) {
-    activeCard = existingIdx;
-    renderWallet();
-    showToast('Carte ' + name + ' selectionnee!');
-    // Un clic sur une carte déjà enregistrée doit montrer le code-barres
-    // tout de suite, sans étape intermédiaire à chercher plus bas.
-    if(walletCards[existingIdx].number) showBc();
-    return;
-  }
-  if(number === undefined) {
-    number = prompt('Numéro de la carte ' + name + ' (lis-le sur ta carte, ou laisse vide pour l\'ajouter plus tard):');
-  }
-  walletCards.push({name:name,type:name,icon:icon,gradient:gradient,number:number?number.trim():'',pts:0,shadow:shadow,isReal:!!(number&&number.trim())});
-  activeCard = walletCards.length - 1;
-  renderWallet(); saveData();
-  showToast('Carte ' + name + ' ajoutee!');
-  // Même chose pour une toute nouvelle carte — dès qu'un numéro est entré,
-  // on saute directement au code-barres en plein écran.
-  if(number && number.trim()) showBc();
+// Lien de secours : s'affiche seulement quand le scan ou la photo n'a pas marché.
+function showManualCardLink() {
+  var l = document.getElementById('w-manual-link');
+  if(l) l.style.display = '';
 }
 
-function quickAddCustomCard() {
-  const name = prompt('Nom de ta carte:');
-  if(!name || !name.trim()) return;
-  const number = prompt('Numéro de la carte (lis-le directement sur ta carte):');
-  quickAddCard(name.trim(), '💳', 'linear-gradient(135deg,#1554EB,#0B2F99)', 'rgba(21,84,235,0.35)', number ? number.trim() : '');
+// Saisie du numéro à la main, puis même écran « Nom de la carte? » que pour un scan.
+function enterCardNumberManually() {
+  var n = prompt(t('wallet_manual_prompt'));
+  if(!n || !n.trim()) return;
+  stopCardScan();
+  showCardNameModal(n.trim());
 }
 
 var _cardNativeStream = null;
@@ -5632,10 +5601,10 @@ async function analyzeCardPhoto(input) {
         return;
       }
     }
-    showToast('⚠️ Aucun code-barres trouvé sur cette photo — essaie l\'ajout manuel');
+    showToast(t('wallet_photo_none')); showManualCardLink();
   } catch(e) {
     console.error('[Carte - import photo] Erreur:', e);
-    showToast('⚠️ Erreur d\'analyse — essaie l\'ajout manuel');
+    showToast(t('wallet_photo_err')); showManualCardLink();
   }
   input.value = '';
 }
@@ -5680,7 +5649,7 @@ async function startCardNativeScan() {
   } catch(e) {
     console.error('[Scanner carte] Erreur caméra native:', e);
     showToast('Camera non disponible');
-    stopCardScan();
+    stopCardScan(); showManualCardLink();
     return;
   }
 
@@ -5734,7 +5703,7 @@ async function startCardNativeScan() {
 }
 
 function startCardQuaggaScan() {
-  if(typeof Quagga === 'undefined') { showToast('Scanner non disponible'); stopCardScan(); return; }
+  if(typeof Quagga === 'undefined') { showToast('Scanner non disponible'); stopCardScan(); showManualCardLink(); return; }
   Quagga.init({
     inputStream: { type:'LiveStream', target:document.getElementById('w-quagga-container'), constraints:{facingMode:'environment',width:{ideal:1280},height:{ideal:720}} },
     locator: {patchSize:'large',halfSample:false},
@@ -5742,7 +5711,7 @@ function startCardQuaggaScan() {
     decoder: { readers:['ean_reader','ean_8_reader','upc_reader','upc_e_reader','code_128_reader','code_39_reader','codabar_reader'] },
     locate: true
   }, function(err) {
-    if(err){ showToast('Camera non disponible'); stopCardScan(); return; }
+    if(err){ showToast('Camera non disponible'); stopCardScan(); showManualCardLink(); return; }
     Quagga.start();
   });
 
