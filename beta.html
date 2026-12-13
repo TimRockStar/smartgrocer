@@ -518,7 +518,7 @@ html.sg-ios #ob-trial-card{display:none !important;}
         <div class="plus-item-text"><div class="plus-item-label" data-i18n="plus_wallet">Portefeuille numérique</div><div class="plus-item-sub" id="plus-wallet-sub">3 cartes fidélité</div></div>
         <div class="plus-item-arrow">›</div>
       </div>
-      <div class="plus-item" onclick="goExtra('alertes');closePlus()">
+      <div class="plus-item flyer-ui" onclick="goExtra('alertes');closePlus()">
         <div class="plus-item-icon" style="background:#fff3e0;"><i class="ti ti-bell" style="color:#ea580c;"></i></div>
         <div class="plus-item-text"><div class="plus-item-label" data-i18n="plus_alertes">Alertes spéciaux</div><div class="plus-item-sub" data-i18n="plus_alertes_sub">Prix & spéciaux</div></div>
         <div class="plus-item-arrow">›</div>
@@ -4869,6 +4869,7 @@ function renderAlerts(){
 // Vérifie les alertes actives contre les vrais spéciaux — appelée au chargement de l'app.
 // Ne renotifie jamais deux fois pour le même spécial (mémoire des correspondances déjà vues).
 async function checkAlertMatches(){
+  if(!FEATURE_FLYERS) return; // alertes liées aux spéciaux des circulaires : désactivées avec elles
   const alerts = getAlerts().filter(function(a){ return a.enabled; });
   if(alerts.length === 0) return;
   if(STRIPE_API_URL.indexOf('REMPLACE_PAR') === 0) return;
