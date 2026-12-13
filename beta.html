@@ -2786,14 +2786,21 @@ function guessCategory(productName) {
   if(/surgelé|surgele|congelé|congele|glace|crème glacée|creme glacee|frozen|ice cream/.test(n)) return 'frozen';
   // 2. Produits ménagers / hygiène — jamais dans une catégorie alimentaire
   if(/savon|vaisselle|nettoyant|détergent|detergent|javellisant|javel|papier hygiénique|papier hygienique|essuie-tout|essuie tout|désinfectant|desinfectant|lessive|shampoing|dentifrice|couche|soap|detergent|cleaner|bleach|toilet paper|paper towel|diaper|toothpaste/.test(n)) return 'household';
+  // 2b. Pâtisserie, épices et exceptions connues — avant tout le reste (ex: bicarbonate de soude, haricots verts)
+  if(/haricots? verts?|green beans?/.test(n)) return 'fruits_veg';
+  if(/bicarbonate|poudre à pâte|poudre a pate|poudre à pate|levure|vanille|cannelle|muscade|paprika|cumin|curcuma|poivre|cassonade|sirop d'érable|sirop d'erable|cacao|extrait|baking soda|baking powder|yeast|vanilla|cinnamon|nutmeg|turmeric|brown sugar|maple syrup|cocoa|beurre d'arachide|peanut butter|miel\b|honey/.test(n)) return 'dry_goods';
   // 3. Épicerie sèche / Dry goods — vérifié AVANT fruits/légumes pour éviter
   // qu'un terme composé comme "sauce tomate" ou "haricots en conserve" tombe
   // par erreur dans fruits/légumes juste à cause d'un mot comme "tomate".
   if(/sauce|conserve|en boîte|en boite|riz|pâte alimentaire|pate alimentaire|spaghetti|macaroni|nouille|farine|sucre|sel|huile|céréale|cereale|vinaigre|mayonnaise|margarine|olive|haricot|légumineuse|legumineuse|pois chiche|lentille|herbes de provence|épice|epice|assaisonnement|bouillon|rice|pasta|noodle|flour|sugar|salt|oil|canned|cereal|vinegar|mayonnaise|bean|lentil|spice|seasoning|broth/.test(n)) return 'dry_goods';
   // 4. Viandes et poissons / Meat & fish
   if(/poulet|boeuf|bœuf|porc|poisson|saumon|viande|steak|jambon|bacon|dinde|crevette|thon|charcuterie|saucisse|tofu|chicken|beef|pork|fish|salmon|meat|ham|turkey|shrimp|tuna|sausage/.test(n)) return 'meat_fish';
+  // 4b. Plus de viandes et poissons courants
+  if(/agneau|veau|canard|morue|tilapia|truite|sardine|aiglefin|homard|pétoncle|petoncle|boulette|côtelette|cotelette|pilon|pepperoni|bœuf haché|boeuf haché|lamb|veal|duck|\bcod\b|trout|lobster|scallop/.test(n)) return 'meat_fish';
   // 5. Fruits et légumes / Fruits & vegetables
   if(/pomme|banane|carotte|brocoli|laitue|légume|legume|fruit|tomate|oignon|poivron|concombre|fraise|orange|citron|raisin|patate|pomme de terre|champignon|céleri|celeri|ail|persil|apple|banana|carrot|broccoli|lettuce|vegetable|tomato|onion|pepper|cucumber|strawberry|lemon|grape|potato|mushroom|celery|garlic|parsley/.test(n)) return 'fruits_veg';
+  // 5b. Plus de fruits et légumes courants (ex: épinards)
+  if(/épinard|epinard|chou|courgette|aubergine|maïs|mais en|betterave|navet|radis|poireau|asperge|avocat|mangue|ananas|pêche|peche|poire|melon|bleuet|framboise|kiwi|lime|gingembre|coriandre|basilic|ciboulette|échalote|echalote|panais|citrouille|courge|fenouil|endive|roquette|kale|bette|cresson|clémentine|clementine|cerise|prune|nectarine|canneberge|patate douce|salade|spinach|cabbage|cauliflower|zucchini|eggplant|corn|beet|turnip|radish|leek|asparagus|avocado|mango|pineapple|peach|pear|blueberr|raspberr|ginger|cilantro|basil|squash|pumpkin|arugula|cherry|plum|sweet potato|salad/.test(n)) return 'fruits_veg';
   // 6. Produits laitiers / Dairy
   if(/lait|fromage|yogourt|yaourt|beurre|crème|creme|oeuf|œuf|kefir|ricotta|mascarpone|milk|cheese|yogurt|butter|cream|egg/.test(n)) return 'dairy';
   // 7. Boulangerie / Bakery
@@ -3135,7 +3142,9 @@ async function generatePlannerList() {
       if(alreadyInList) return;
       var item = priced[ing];
       // La catégorie de l'IA est plus fiable que les mots-clés; guessCategory() reste le filet de sécurité.
-      var cat = (item && item.categorie && VALID_CATS.indexOf(item.categorie) !== -1) ? item.categorie : guessCategory(ing);
+      // Les mots-clés connus gagnent (l'IA avait classé du bicarbonate de soude dans les viandes); l'IA sert quand les mots-clés ne savent pas.
+      var kwCat = guessCategory(ing);
+      var cat = (kwCat !== 'other') ? kwCat : ((item && item.categorie && VALID_CATS.indexOf(item.categorie) !== -1) ? item.categorie : 'other');
       groceries.push({ name: ing, price: item ? item.prix : 0, done: false, category: cat, store: item ? item.store : '' });
       addedCount++;
     });
