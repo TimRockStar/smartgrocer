@@ -9,7 +9,14 @@
 <script src="referral.js"></script>
 <script>
 // INTERRUPTEUR CIRCULAIRES : false = toute la partie circulaires/spéciaux est cachée. Mettre true pour la réactiver.
+// Interrupteur privé: ouvrir beta.html?flyers=1 une fois pour l'activer sur cet appareil, ?flyers=0 pour le retirer.
 var FEATURE_FLYERS = false;
+try {
+  var _fq = new URLSearchParams(location.search).get('flyers');
+  if(_fq === '1') localStorage.setItem('sg_flyers','1');
+  if(_fq === '0') localStorage.removeItem('sg_flyers');
+  FEATURE_FLYERS = localStorage.getItem('sg_flyers') === '1';
+} catch(e) {}
 if(!FEATURE_FLYERS) document.documentElement.className += ' no-flyers';
 </script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.19.0/iconfont/tabler-icons.min.css">
