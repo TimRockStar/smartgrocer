@@ -1847,6 +1847,7 @@ async function openStore(name, icon, address, mapsQuery) {
   document.getElementById('sm-maps-btn').onclick = function() {
     window.open('https://www.google.com/maps/search/' + encodeURIComponent(mapsQuery), '_blank');
   };
+  if(!FEATURE_FLYERS) return;
   document.getElementById('sm-specials').innerHTML = '<div style="text-align:center;padding:1rem;color:#6b7280;font-size:12px;">⏳ Chargement...</div>';
   
   try {
@@ -8283,10 +8284,10 @@ function handleStripeSuccess() {
       <button id="sm-maps-btn" style="width:100%;background:linear-gradient(135deg,#1554EB,#0B2F99);color:#fff;border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:1rem;display:flex;align-items:center;justify-content:center;gap:8px;">
         📍 Ouvrir dans Google Maps
       </button>
-      <div style="font-size:13px;font-weight:700;color:#1a1a2e;margin-bottom:10px;">🔥 Spéciaux de la semaine</div>
-      <div style="font-size:10px;color:var(--sub);margin-bottom:8px;">⚠️ Prix estimés par IA — peuvent varier en magasin</div><div id="sm-specials">
+      <div class="flyer-ui" style="font-size:13px;font-weight:700;color:#1a1a2e;margin-bottom:10px;">🔥 Spéciaux de la semaine</div>
+      <div class="flyer-ui"><div style="font-size:10px;color:var(--sub);margin-bottom:8px;">⚠️ Prix estimés par IA — peuvent varier en magasin</div><div id="sm-specials">
         <div style="text-align:center;padding:1rem;color:#6b7280;font-size:12px;">⏳ Chargement des spéciaux...</div>
-      </div>
+      </div></div>
     </div>
   </div>
 </div>
