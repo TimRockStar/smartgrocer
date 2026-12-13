@@ -7,8 +7,14 @@
 <script>try{if(window.Capacitor&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==="ios")document.documentElement.classList.add("sg-ios");}catch(e){}</script>
 <title>SmartGrocer — Smart Grocery App</title>
 <script src="referral.js"></script>
+<script>
+// INTERRUPTEUR CIRCULAIRES : false = toute la partie circulaires/spéciaux est cachée. Mettre true pour la réactiver.
+var FEATURE_FLYERS = false;
+if(!FEATURE_FLYERS) document.documentElement.className += ' no-flyers';
+</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.19.0/iconfont/tabler-icons.min.css">
 <style>
+.no-flyers .flyer-ui{display:none !important;}
 *{box-sizing:border-box;margin:0;padding:0;}
 :root{
   --g:#1554EB;--g2:#0B2F99;--c:#D85A30;--p:#534AB7;--b:#378ADD;--gold:#C9A227;
@@ -532,12 +538,12 @@ html.sg-ios #ob-trial-card{display:none !important;}
         <div class="plus-item-text"><div class="plus-item-label" data-i18n="plus_nutrition">Nutrition & Calories</div><div class="plus-item-sub" data-i18n="plus_nutrition_sub">Analyse IA de tes repas</div></div>
         <div class="plus-item-arrow">›</div>
       </div>
-      <div class="plus-item" onclick="goExtra('speciaux');closePlus()">
+      <div class="plus-item flyer-ui" onclick="goExtra('speciaux');closePlus()">
         <div class="plus-item-icon" style="background:#dcfce7;"><i class="ti ti-flame" style="color:#16a34a;"></i></div>
         <div class="plus-item-text"><div class="plus-item-label" data-i18n="plus_speciaux">Spéciaux de la semaine</div><div class="plus-item-sub" data-i18n="plus_speciaux_sub">Bêta · circulaires de ta région</div></div>
         <div class="plus-item-arrow">›</div>
       </div>
-      <div class="plus-item" onclick="openCircularScanner();closePlus()">
+      <div class="plus-item flyer-ui" onclick="openCircularScanner();closePlus()">
         <div class="plus-item-icon" style="background:#e8f5e9;"><i class="ti ti-news" style="color:#16a34a;"></i></div>
         <div class="plus-item-text"><div class="plus-item-label" data-i18n="plus_circular">Scanner une circulaire</div><div class="plus-item-sub" data-i18n="plus_circular_sub">Ajoute les vrais spéciaux de la semaine</div></div>
         <div class="plus-item-arrow">›</div>
@@ -761,16 +767,16 @@ html.sg-ios #ob-trial-card{display:none !important;}
       <div style="font-size:22px;">🔑</div>
       <div style="flex:1" data-i18n="key_btn">Partage ta clé Lance ton app : 1 mois gratuit chacun</div>
     </div>
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+    <div class="flyer-ui" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
       <div class="sl" style="margin-bottom:0;" data-i18n="home_specials">🔥 Spéciaux cette semaine</div>
       <div style="font-size:10px;color:var(--sub);" data-i18n="home_ai_est">⚠️ Prix estimés par IA</div>
     </div>
-    <div class="dscroll" id="specials-scroll">
+    <div class="dscroll flyer-ui" id="specials-scroll">
       <div class="dc" style="display:flex;align-items:center;justify-content:center;min-width:150px;">
         <div style="text-align:center;color:var(--sub);font-size:12px;"><i class="ti ti-refresh" style="font-size:20px;display:block;margin-bottom:4px;"></i><span data-i18n="loading">Chargement...</span></div>
       </div>
     </div>
-    <button class="btn bg bf" onclick="genRecipesFromSpecials()" style="margin-bottom:1rem;" data-i18n="home_specials_recipes_btn">
+    <button class="btn bg bf flyer-ui" onclick="genRecipesFromSpecials()" style="margin-bottom:1rem;" data-i18n="home_specials_recipes_btn">
       🔥 Recettes avec les spéciaux de cette semaine
     </button>
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
@@ -1379,7 +1385,7 @@ html.sg-ios #ob-trial-card{display:none !important;}
   </div>
   <div class="px">
     <!-- Bouton génération basée sur spéciaux -->
-    <div class="card" style="background:linear-gradient(135deg,#C9A227,#9A7A10);border:none;margin-bottom:12px;">
+    <div class="card flyer-ui" style="background:linear-gradient(135deg,#C9A227,#9A7A10);border:none;margin-bottom:12px;">
       <div style="display:flex;align-items:center;gap:10px;">
         <div style="font-size:28px;">🔥</div>
         <div style="flex:1;">
@@ -6286,6 +6292,8 @@ function addSpecialToList(idx){
 }
 
 async function loadSpecials() {
+  // Circulaires désactivées : pas d'appel réseau, le planificateur utilise sa liste générique.
+  if(!FEATURE_FLYERS) { _weeklySpecials = []; _specialsLoaded = true; return; }
   // 1. D'abord, vérifie s'il y a de vrais spéciaux partagés par la communauté (circulaires scannées)
   try {
     var userData = JSON.parse(localStorage.getItem('smartgrocer_data') || '{}');
@@ -8611,6 +8619,7 @@ function addAllReceiptItems() {
 
 // ===== SCANNER DE CIRCULAIRE =====
 function openCircularScanner() {
+  if(!FEATURE_FLYERS) return;
   document.getElementById('circular-modal').style.display = 'flex';
   document.getElementById('circular-upload-section').style.display = 'block';
   document.getElementById('circular-loading').style.display = 'none';

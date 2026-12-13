@@ -10,7 +10,7 @@
 // mise à jour de ce fichier — c'est ce qui force les téléphones des
 // utilisateurs à vraiment recharger la dernière version de l'app, sans
 // qu'ils aient besoin de vider leur cache manuellement.
-const CACHE_NAME = 'smartgrocer-v4';
+const CACHE_NAME = 'smartgrocer-v5';
 // Petit cache à part qui garde la langue choisie (pour les notifications). Ne jamais l'effacer.
 const PREFS_CACHE = 'sg-prefs';
 const APP_SHELL = ['./', './beta.html'];
